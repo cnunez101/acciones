@@ -6,6 +6,11 @@ jobs:
   explorar:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Listar archivos del proyecto
+        run: ls -la
       - name: Identificar el runner
         run: |
           hostname
@@ -16,7 +21,4 @@ jobs:
           echo "Evento: $GITHUB_EVENT_NAME"
           echo "Rama: $GITHUB_REF"
           echo "Commit: $GITHUB_SHA"
-      - name: Fallo intencionado
-        run: exit 1
-      - name: posterior
-        run: echo "He llegado al final"
+
