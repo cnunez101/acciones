@@ -16,3 +16,7 @@ jobs:
           echo "Evento: $GITHUB_EVENT_NAME"
           echo "Rama: $GITHUB_REF"
           echo "Commit: $GITHUB_SHA"
+      - name: Fallo intencionado
+        run: exit 1
+      - name: posterior
+        run: echo "He llegado al final"
