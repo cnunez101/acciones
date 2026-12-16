@@ -1,24 +1,26 @@
-name: Primer workflow
-on: [push, workflow_dispatch]
+name: CI portal ASIR
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  explorar:
+  validar:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Listar archivos del proyecto
-        run: ls -la
-      - name: Identificar el runner
+      - name: Sintaxis Bash
+        run: bash -n scripts/validar.sh
+      - name: Validar archivos
+        run: bash scripts/validar.sh
+      - name: Validar Nginx
         run: |
-          hostname
-          cat /etc/os-release
-          pwd
-      - name: Mostrar contexto
-        run: |
-          echo "Evento: $GITHUB_EVENT_NAME"
-          echo "Rama: $GITHUB_REF"
-          echo "Commit: $GITHUB_SHA"
-
+          docker run --rm \
+            -v "$PWD/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro" \
+            nginx:stable-alpine nginx -t
