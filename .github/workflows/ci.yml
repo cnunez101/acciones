@@ -24,3 +24,7 @@ jobs:
           docker run --rm \
             -v "$PWD/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro" \
             nginx:stable-alpine nginx -t
+      - name: Sintaxis del script HTTP
+        run: bash -n scripts/probar-web.sh
+      - name: Prueba HTTP
+        run: bash scripts/probar-web.sh
